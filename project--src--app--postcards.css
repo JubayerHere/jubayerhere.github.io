@@ -1,0 +1,286 @@
+/* The photo album. It uses the page's own ink, handwriting and type. */
+
+.postcards > p {
+  text-wrap: pretty;
+}
+.trip {
+  margin-top: 1.2rem;
+}
+.trip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+  min-height: 2.75rem;
+}
+.trip-head h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.trip-head small {
+  font-size: 0.79em;
+  white-space: nowrap;
+}
+.arrows {
+  display: flex;
+  flex: none;
+  margin-right: -0.35rem;
+}
+.arrows button {
+  display: grid;
+  place-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  color: var(--link);
+  cursor: pointer;
+}
+.arrows button[aria-disabled="true"] {
+  opacity: 0.29;
+  cursor: default;
+}
+@media (hover: hover) {
+  .arrows button:not([aria-disabled="true"]):hover {
+    background: color-mix(in srgb, var(--ink), transparent 93%);
+  }
+}
+.arrows path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.trip .note {
+  margin-top: 0.5rem;
+  font-size: clamp(1.38rem, 3.3vw, 1.72rem);
+  line-height: 1.12;
+  text-wrap: balance;
+  rotate: -0.65deg;
+}
+
+/* ---------- The rows ---------- */
+
+.pc-row {
+  --gap: clamp(0.625rem, 2vw, 0.875rem);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: start;
+  padding-block: 5px;
+}
+/* A small print: warm white border, faint shadow */
+.pc-row button {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0.25rem;
+  border-radius: 1px;
+  background: #fffcf4;
+  box-shadow: 0 1px 4px #23160526;
+  cursor: zoom-in;
+  scroll-margin-block: 1rem;
+}
+.pc-row button:focus-visible {
+  outline-width: 3px;
+  outline-offset: -3px;
+}
+@media (hover: hover) {
+  .pc-row button:hover {
+    box-shadow: 0 2px 8px #23160552;
+  }
+}
+.pc-row img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+/* Four whole photos and a glimpse of the fifth */
+.pc-row.scrolls {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 4 * var(--gap)) / 4.16);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  user-select: none;
+}
+.pc-row.scrolls::-webkit-scrollbar {
+  display: none;
+}
+.pc-row.scrolls button {
+  scroll-snap-align: start;
+}
+.pc-row.scrolls .is-last {
+  scroll-snap-align: end;
+}
+.pc-row.scrolls img {
+  pointer-events: none;
+}
+.pc-row.is-dragged {
+  scroll-snap-type: none;
+}
+.pc-row.is-dragged,
+.pc-row.is-dragged button {
+  cursor: grabbing;
+}
+/* With room beside the page, the glimpse sits in the margin, so the four whole
+   photos line up with the text. */
+@media (min-width: 56rem) {
+  .pc-row.scrolls {
+    width: calc(100% + 42px);
+    grid-auto-columns: calc((100% - 42px - 3 * var(--gap)) / 4);
+  }
+}
+/* On a phone, two whole photos and a glimpse of the third */
+@media (max-width: 33rem) {
+  .pc-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pc-row.scrolls {
+    grid-auto-columns: calc((100% - 2 * var(--gap)) / 2.17);
+  }
+  .trip-head h2 {
+    font-size: 1.35rem;
+  }
+  .arrows button {
+    width: 2.5rem;
+  }
+}
+@media (max-width: 23.5rem) {
+  .arrows button {
+    width: 2.25rem;
+  }
+}
+
+/* On paper there is nothing to scroll, so every photo is printed. */
+@media print {
+  .arrows {
+    display: none;
+  }
+  .pc-row.scrolls {
+    width: 100%;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-flow: row;
+    overflow: visible;
+  }
+  .pc-row button {
+    grid-area: auto !important;
+    break-inside: avoid;
+  }
+  .trip-head {
+    break-after: avoid;
+  }
+}
+
+/* ---------- One photo, large ---------- */
+
+html:has(.pc-viewer[open]) {
+  overflow: hidden;
+}
+.pc-viewer {
+  --bar: 3.65rem;
+  --room: calc(100vh - 2 * var(--bar) - 1rem);
+  position: fixed;
+  inset: 0;
+  width: min(94vw, 70rem);
+  max-width: 100%;
+  max-height: 100%;
+  margin: auto;
+  color: #f9ecdb;
+}
+.pc-viewer,
+.pc-viewer::backdrop {
+  background: #17100c;
+}
+@supports (height: 100dvh) {
+  .pc-viewer {
+    --room: calc(100dvh - 2 * var(--bar) - 1rem);
+  }
+}
+@media (max-height: 30rem) {
+  .pc-viewer {
+    --bar: 2.75rem;
+  }
+}
+.pc-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  min-height: var(--bar);
+  font-size: clamp(1rem, 4vw, 1.25rem);
+}
+.postcards .pc-bar p {
+  margin: 0;
+  padding-left: 0.5rem;
+}
+.pc-bar button {
+  min-height: 2.75rem;
+  padding: 0.5rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.pc-bar button:hover {
+  text-decoration-thickness: 2px;
+}
+.pc-bar button:focus-visible {
+  outline-color: currentColor;
+  outline-offset: -2px;
+}
+.pc-photo {
+  display: grid;
+  place-items: center;
+  height: calc(var(--room) + 1rem);
+  touch-action: pan-y pinch-zoom;
+}
+/* The whole photo, as large as it fits, never beyond its own size */
+.pc-print {
+  display: grid;
+  width: min(
+    100% - 0.75rem,
+    var(--wide) * 1px,
+    var(--room) * var(--wide) / var(--tall)
+  );
+  box-shadow: 0 0 0 0.3rem #fffcf4;
+}
+.pc-print img {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--wide) / var(--tall);
+  object-fit: scale-down;
+}
+
+/* ---------- Color ----------
+   Ten of the Istanbul photos are shown slightly warmer, small and large alike.
+   The files themselves are unchanged. "tone" in src/data/postcards.json names
+   the correction. */
+.postcards img[data-tone="haze"] {
+  filter: sepia(0.19) saturate(1.28) contrast(1.13) brightness(0.97);
+}
+.postcards img[data-tone="sunset"] {
+  filter: sepia(0.13) saturate(1.06) contrast(1.035) brightness(0.97);
+}
+.postcards img[data-tone="skyline"] {
+  filter: sepia(0.17) saturate(1.18) contrast(1.09) brightness(0.965);
+}
+.postcards img[data-tone="rose"] {
+  filter: sepia(0.105) saturate(1.1) contrast(1.085) brightness(0.97);
+}
+.postcards img[data-tone="dusk"] {
+  filter: sepia(0.2) saturate(1.22) contrast(1.065) brightness(1.015);
+}
+.postcards img[data-tone="bridge"] {
+  filter: sepia(0.125) saturate(1.16) contrast(1.075) brightness(0.99);
+}
+.postcards img[data-tone="night"] {
+  filter: sepia(0.065) saturate(0.98) contrast(1.06) brightness(0.965);
+}

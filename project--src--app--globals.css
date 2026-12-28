@@ -1,0 +1,1079 @@
+@import "tailwindcss";
+
+/* ---------- Themes ----------
+   field: the page        ink: main text      soft: quieter text
+   link: links            pen: handwriting and marks
+   The menu behind the little window lists them, from THEMES in src/data/site.js. */
+
+[data-palette="butter"] {
+  color-scheme: light;
+  --field: #f7e7a9;
+  --ink: #1f2744;
+  --soft: #50536a;
+  --link: #1b4a9c;
+  --pen: #b5301a;
+}
+[data-palette="matcha"] {
+  color-scheme: light;
+  --field: #d9e4b8;
+  --ink: #1f2b14;
+  --soft: #4a563a;
+  --link: #2f5a18;
+  --pen: #a2390f;
+}
+[data-palette="black-coffee"] {
+  color-scheme: dark;
+  --field: #2b1c15;
+  --ink: #f9ecdb;
+  --soft: #dbc2a9;
+  --link: #f6b974;
+  --pen: #aedabd;
+}
+
+/* The rest of the page, worked out from those five. Then the room in the
+   research drawings, in warm sunlight. This is Butter. */
+:root {
+  --panel: color-mix(in srgb, var(--field), white 45%);
+  --ring: #ffffff;
+  --outline: color-mix(in srgb, var(--ink), white 28%);
+  --halo: color-mix(in srgb, var(--field), white 40%);
+  --right: var(--link); /* boxes that fit their object */
+  --wrong: var(--pen); /* boxes that don't, and what people say about them */
+
+  --wall-window: color-mix(in srgb, var(--field), white 45%);
+  --wall-desk: color-mix(in srgb, var(--field), white 70%);
+  --wall-cap: #fffdf8;
+  --wall-edge: color-mix(in srgb, var(--field), #2a2118 16%);
+  --floor: #dfc18d;
+  --slab: #b9925d;
+  --slab-dark: #a17c4a;
+  --oak: #cf9650;
+  --walnut: #8a5636;
+  --sofa: #5a9293;
+  --sofa-seat: #6ba3a3;
+  --rug: #ca7f62;
+  --slate: #43545f;
+  --paper: #fdfcf7;
+  --leaf: #6f966b;
+  --leaf-dark: #54794f;
+  --screen: #2f608a;
+  --sky: #a5d6e6;
+  --hedge: #93b77f;
+  --sun: #ffd04a;
+  --daylight: #ffdb6b;
+  --daylight-strength: 1;
+  --lampshade: #f3e3bd;
+  --shade: #2a2118;
+}
+
+/* The same room in soft green daylight. */
+[data-palette="matcha"] {
+  --wall-edge: color-mix(in srgb, var(--field), #16261a 16%);
+  --floor: #d0c69c;
+  --slab: #a69c6b;
+  --slab-dark: #8f8655;
+  --oak: #c29c5f;
+  --walnut: #80593b;
+  --sofa: #5b9087;
+  --sofa-seat: #6ca298;
+  --rug: #bb8064;
+  --leaf: #7fa956;
+  --leaf-dark: #5a883d;
+  --sky: #e2efcd;
+  --hedge: #97ba70;
+  --sun: #fbffe8;
+  --daylight: #e9fabb;
+  --daylight-strength: 0.9;
+  --shade: #16261a;
+}
+
+/* The same room at night, with the lamp on. */
+[data-palette="black-coffee"] {
+  --panel: color-mix(in srgb, var(--field), white 10%);
+  --ring: var(--ink);
+  --outline: #6d5241;
+  --halo: color-mix(in srgb, var(--field), black 35%);
+  --right: #aedabd;
+  --wrong: #ff9f7d;
+
+  --wall-window: #49321f;
+  --wall-desk: #573d28;
+  --wall-cap: #7d5d42;
+  --wall-edge: #1f130d;
+  --floor: #7d5b3c;
+  --slab: #4c3422;
+  --slab-dark: #3a2719;
+  --oak: #ba8748;
+  --walnut: #744a2e;
+  --sofa: #4a7f80;
+  --sofa-seat: #5a9293;
+  --rug: #a95f49;
+  --slate: #71828b;
+  --paper: #f1e8da;
+  --leaf: #6f9a68;
+  --leaf-dark: #557a52;
+  --screen: #7cb8da;
+  --sky: #131d38;
+  --hedge: #1f302d;
+  --sun: #f7e2a4;
+  --daylight: #b9c9ff;
+  --daylight-strength: 0.16;
+  --lamplight: #ffc670;
+  --lampshade: #ffe2a0;
+  --shade: #170c06;
+}
+
+/* Parts of a drawing that belong to some of the themes */
+.only-butter,
+.only-matcha,
+.only-black-coffee {
+  display: none;
+}
+[data-palette="butter"] .only-butter,
+[data-palette="matcha"] .only-matcha,
+[data-palette="black-coffee"] .only-black-coffee {
+  display: inline;
+}
+
+/* ---------- Page ---------- */
+
+html {
+  background: var(--field);
+  scrollbar-width: none; /* the page still scrolls, just without the bar */
+}
+body {
+  color: var(--ink);
+  font:
+    1.3125rem/1.5 var(--font-text),
+    Georgia,
+    serif;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.25s;
+}
+.page {
+  max-width: 49rem;
+  margin-inline: auto;
+  padding: 1.25rem clamp(0.9rem, 5vw, 1.25rem) 2rem;
+}
+
+h1 {
+  font-size: 2.75rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+h2 {
+  margin-top: 2.75rem;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+h2::before {
+  content: "|" / "";
+  margin-right: 0.35em;
+  color: var(--pen);
+  font-family: var(--font-pen);
+  font-weight: 400;
+}
+h2 small {
+  color: var(--soft);
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+h3 {
+  margin-top: 1.25rem;
+  color: var(--soft);
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+main p {
+  margin-top: 0.85rem;
+}
+main .role {
+  margin-top: 0.35rem;
+  color: var(--soft);
+  text-wrap: balance;
+}
+strong {
+  font-weight: 600;
+}
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.soft {
+  color: var(--soft);
+}
+
+/* Handwriting */
+.note {
+  display: inline-block;
+  color: var(--pen);
+  font:
+    1.625rem/1 var(--font-pen),
+    cursive;
+  rotate: -1.2deg;
+}
+/* Notes in a row read as one sentence that can wrap */
+.note:has(+ .note) {
+  margin-right: 0.15em;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2.25rem;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(0.6rem, 2.2vw, 1.35rem);
+}
+nav a {
+  padding-block: 0.4rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+nav a:hover,
+nav a[aria-current] {
+  text-decoration: underline wavy 1.5px var(--pen);
+  text-underline-offset: 0.3em;
+}
+
+/* ---------- The little window ---------- */
+
+.theme-picker {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.4rem;
+  margin-right: -0.25rem;
+}
+.theme-hint,
+.phone-hint {
+  display: none;
+  cursor: pointer;
+}
+@media (min-width: 46rem) {
+  .theme-hint {
+    display: flex;
+    gap: 0.4rem;
+  }
+}
+.theme-hint path,
+.tick path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.theme-window {
+  padding: 0.25rem;
+  cursor: pointer;
+}
+.theme-window .cat-fur {
+  stroke: var(--outline);
+}
+.window-bars {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.twig {
+  fill: none;
+  stroke: #7a6a42;
+  stroke-width: 0.9;
+  stroke-linecap: round;
+}
+
+.theme-menu {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  right: 0.25rem;
+  z-index: 10;
+  width: 16.5rem;
+  padding: 0.35rem;
+  border: 1px solid color-mix(in srgb, var(--ink), transparent 60%);
+  border-radius: 8px;
+  background: var(--panel);
+}
+.theme-menu button {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border-radius: 5px;
+  text-align: left;
+  cursor: pointer;
+}
+.theme-menu button:focus-visible {
+  outline-offset: -2px;
+}
+@media (hover: hover) {
+  .theme-menu button:hover {
+    background: color-mix(in srgb, var(--ink), transparent 93%);
+  }
+}
+.theme-name {
+  display: block;
+  line-height: 1.15;
+}
+.theme-menu .note {
+  font-size: 1.4rem;
+  rotate: none;
+}
+.theme-menu .tick {
+  color: var(--soft);
+  visibility: hidden;
+}
+.theme-menu [aria-pressed="true"] .tick {
+  visibility: visible;
+}
+.theme-menu svg:not(.tick) {
+  overflow: visible;
+  stroke: var(--outline);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.theme-menu .faint {
+  fill: none;
+  opacity: 0.55;
+}
+.theme-menu .steam {
+  fill: none;
+  stroke: var(--soft);
+  opacity: 0.7;
+}
+.theme-menu .foam {
+  fill: none;
+  stroke: #cfe19b;
+  stroke-width: 1.6;
+}
+.theme-menu .shine {
+  fill: none;
+  stroke: #94643f;
+}
+.theme-menu .handle-edge {
+  fill: none;
+  stroke: var(--outline);
+  stroke-width: 6.4;
+}
+.theme-menu .handle {
+  fill: none;
+  stroke: #fffdf6;
+  stroke-width: 3.8;
+}
+
+/* ---------- The header on a phone ----------
+   The five links share one line. The window moves down, beside the portrait
+   on Home and beside the title on the other pages. */
+@media (max-width: 31rem) {
+  header {
+    position: relative;
+  }
+  nav {
+    flex: 1;
+    justify-content: space-between;
+    font-size: clamp(1rem, 4.64vw, 1.2rem);
+  }
+  /* A finger gets at least 44px each way, also on the short words. The
+     negative margins leave the spaces between the words even. */
+  nav a {
+    padding-block: 0;
+    line-height: 2.8125rem;
+  }
+  nav a[href="#home"] {
+    padding-inline: 0.2rem;
+    margin-inline: -0.2rem;
+  }
+  nav a[href="#cv"] {
+    padding-inline: 0.8rem;
+    margin-inline: -0.8rem;
+  }
+
+  .theme-picker {
+    position: absolute;
+    top: calc(100% + 2.25rem); /* where the page starts */
+    right: 0;
+    z-index: 1;
+    height: 3.025rem; /* the title */
+  }
+  [data-page="home"] .theme-picker {
+    height: 9.75rem; /* the portrait */
+  }
+  [data-page="home"] .theme-hint {
+    display: flex;
+    gap: 0.3rem;
+  }
+  .wide-hint {
+    display: none;
+  }
+  .phone-hint {
+    display: inline;
+  }
+  .theme-menu {
+    top: calc(50% + 1.8rem);
+  }
+}
+/* Too narrow for one line, or the visitor prefers larger text: two lines of
+   three, with the window at the end of the second. */
+@media (max-width: 21.25rem) {
+  nav {
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    margin-block: -0.25rem;
+    font-size: 1.125rem;
+  }
+  .theme-picker,
+  [data-page="home"] .theme-picker {
+    top: auto;
+    bottom: -0.25rem;
+    height: 2.8125rem;
+  }
+  .theme-window {
+    padding-block: 0.125rem;
+  }
+  [data-page="home"] .theme-hint {
+    display: none;
+  }
+}
+
+/* ---------- Home ---------- */
+
+/* Name, affiliation and contact line, then the introduction beside the
+   portrait. On a phone the portrait comes first. */
+.hello {
+  display: flex;
+  flex-direction: column;
+}
+.portrait {
+  order: -1;
+  width: 9.75rem;
+  margin-bottom: 0.6rem;
+}
+.portrait figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 2rem;
+  color: var(--soft);
+  font-size: 1rem;
+  white-space: nowrap;
+}
+.touch-hint {
+  display: none;
+}
+@media (hover: none) {
+  .touch-hint {
+    display: inline;
+  }
+}
+.portrait .note {
+  font-size: 1.3rem;
+}
+main .intro {
+  margin-top: 1.1rem;
+}
+/* The first paragraph is set slightly larger */
+main .portrait + .intro {
+  margin-top: 1.6rem;
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+@media (min-width: 600px) {
+  .hello {
+    display: flow-root;
+  }
+  .portrait {
+    float: right;
+    width: 13.5rem;
+    margin: 1.9rem 0 0.5rem 2.5rem;
+  }
+  .portrait .note {
+    font-size: 1.625rem;
+  }
+}
+
+.contact {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  gap: 0.35rem 1.75rem;
+  margin-top: 0.9rem;
+  font-size: clamp(1rem, 4.6vw, 1.125rem);
+}
+.contact li {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.contact li:first-child {
+  grid-column: 1 / -1;
+}
+.contact svg {
+  flex: none;
+  color: var(--soft);
+}
+@media (min-width: 600px) {
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.25rem;
+  }
+}
+/* From here on they share one line, with room to spare in the gaps */
+@media (min-width: 48rem) {
+  .contact {
+    justify-content: space-between;
+    column-gap: 0.6rem;
+  }
+}
+main .closing {
+  margin-top: 2.75rem;
+}
+
+.photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  perspective: 60rem;
+  cursor: pointer;
+}
+.photo-disc {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.35, 0.05, 0.2, 1);
+}
+.photo[data-flipped="true"] .photo-disc {
+  transform: rotateY(180deg);
+}
+.photo-disc img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 5px solid var(--ring);
+  border-radius: 50%;
+  backface-visibility: hidden;
+}
+.photo-disc .photo-back {
+  transform: rotateY(180deg);
+}
+
+.dots {
+  margin-top: 0.85rem;
+  padding-left: 1.35rem;
+  list-style: disc;
+}
+.dots li + li {
+  margin-top: 0.65rem;
+}
+.dots li::marker {
+  color: var(--pen);
+}
+.news {
+  margin-top: 0.4rem;
+}
+.news li {
+  display: grid;
+  grid-template-columns: 1.6rem minmax(0, 1fr);
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+}
+.news p {
+  margin: 0;
+}
+.pairs li {
+  display: grid;
+  gap: 0 1.5rem;
+  margin-top: 0.85rem;
+}
+.pairs p {
+  margin: 0;
+}
+@media (min-width: 600px) {
+  .pairs li {
+    grid-template-columns: 11rem minmax(0, 1fr);
+  }
+}
+
+footer {
+  position: relative;
+  margin-top: 9rem;
+  padding-top: 1.1rem;
+  border-top: 3px solid var(--ink);
+  color: var(--soft);
+  font-size: 1.125rem;
+}
+.footer-cat {
+  position: absolute;
+  right: 1.5rem;
+  bottom: calc(100% - 2.05rem);
+  width: 5rem;
+}
+
+/* ---------- Research and publications ---------- */
+
+article {
+  scroll-margin-top: 1rem;
+}
+.figure {
+  width: 100%;
+  max-width: 30rem;
+  height: auto;
+  margin-top: 1.25rem;
+  padding: 1rem;
+  border-radius: 4px;
+  background: #ffffff;
+}
+.papers li {
+  margin-top: 1.1rem;
+}
+.paper-link + .paper-link::before {
+  content: " / ";
+}
+.paper-link:first-of-type::before,
+.soft + .paper-link::before {
+  content: "\A";
+  white-space: pre;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+/* ---------- The cat ---------- */
+
+.cat-fur {
+  fill: var(--paper);
+  stroke: color-mix(in srgb, var(--ink), transparent 40%);
+  stroke-width: 0.8;
+}
+.cat-tail path {
+  fill: none;
+  stroke-linecap: round;
+}
+.cat-tail .cat-tail-edge {
+  stroke: color-mix(in srgb, var(--ink), var(--field) 40%);
+  stroke-width: 6.8;
+}
+.cat-tail .cat-tail-fur {
+  stroke: var(--paper);
+  stroke-width: 5.3;
+}
+.cat-shade {
+  fill: var(--shade);
+  opacity: 0.09;
+}
+.cat-line {
+  stroke: var(--shade);
+  stroke-width: 0.9;
+  stroke-linecap: round;
+  opacity: 0.25;
+}
+.cat-ear {
+  fill: #dd9a90;
+}
+.cat-eyes {
+  fill: #35566b;
+}
+.cat-nap,
+.cat-eyes-shut {
+  fill: none;
+  stroke: #35566b;
+  stroke-width: 0.9;
+  stroke-linecap: round;
+}
+.cat-eyes-shut {
+  opacity: 0;
+}
+.footer-cat .cat-tail {
+  transform-origin: -8px -2px;
+  animation: tail 5s ease-in-out infinite alternate;
+}
+@keyframes tail {
+  60% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(-13deg);
+  }
+}
+.footer-cat:hover .cat-eyes {
+  opacity: 0;
+}
+.footer-cat:hover .cat-eyes-shut {
+  opacity: 1;
+}
+
+/* ---------- Drawings on the Research page ---------- */
+
+.face-top {
+  fill: color-mix(in oklab, var(--tone), white 16%);
+}
+.face-left {
+  fill: var(--tone);
+}
+.face-right {
+  fill: color-mix(in oklab, var(--tone), var(--shade) 20%);
+}
+.plank {
+  stroke: var(--shade);
+  stroke-width: 0.8;
+  opacity: 0.12;
+}
+.sash {
+  fill: none;
+  stroke: var(--wall-cap);
+}
+.daylight {
+  opacity: var(--daylight-strength);
+}
+.daylight path {
+  fill: var(--daylight);
+  fill-opacity: 0.6;
+}
+.daylight-stop {
+  stop-color: var(--daylight);
+}
+.drawer {
+  stroke: var(--shade);
+  stroke-width: 1.4;
+  opacity: 0.35;
+}
+.rug-line {
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 1.6;
+  opacity: 0.55;
+}
+.lampshade {
+  fill: var(--lampshade);
+}
+.lamplight {
+  stop-color: var(--lamplight);
+}
+
+/* Shared by the interactive sketches */
+.sketch-label {
+  margin-top: 1.25rem;
+  color: var(--soft);
+  font-size: 1.125rem;
+}
+.sketch > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.sketch-controls {
+  margin-top: 0.75rem;
+}
+.sketch-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+.sketch-buttons button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 1.1875rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+@media (hover: hover) {
+  .sketch-buttons button:hover {
+    background: color-mix(in oklab, var(--panel), var(--link) 16%);
+  }
+}
+.sketch-buttons .is-speech {
+  color: var(--wrong);
+  font: italic 500 1.25rem/1.2 var(--font-text);
+}
+.sketch-buttons button[aria-disabled="true"] {
+  background: none;
+  color: var(--soft);
+  cursor: default;
+}
+.layout-box path {
+  fill: var(--right);
+  fill-opacity: 0.07;
+  stroke: var(--right);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  transition:
+    fill 0.6s,
+    stroke 0.6s;
+}
+.layout-box text,
+.anchor text {
+  fill: var(--right);
+  font: 21px var(--font-pen);
+  paint-order: stroke;
+  stroke: var(--halo);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  transition: fill 0.6s;
+}
+.layout-box text {
+  text-anchor: middle;
+}
+.anchor text {
+  fill: var(--link);
+}
+@media (max-width: 640px) {
+  .layout-box text,
+  .anchor text {
+    font-size: 30px;
+  }
+}
+.layout-box.is-wrong path {
+  fill: var(--wrong);
+  fill-opacity: 0.12;
+  stroke: var(--wrong);
+  stroke-width: 2.2;
+}
+.layout-box.is-wrong text {
+  fill: var(--wrong);
+}
+.room-behind {
+  opacity: 0.6;
+}
+.reveal {
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+.reveal.is-on {
+  opacity: 1;
+  transition-delay: 1.1s;
+}
+
+/* Mapping sketch */
+.outline-floor {
+  fill: light-dark(#ffffff5c, #ffffff14);
+}
+.outline-wall {
+  fill: light-dark(#ffffff33, #ffffff0b);
+}
+.outline-window {
+  fill: none;
+  stroke: var(--soft);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 5;
+  opacity: 0.6;
+}
+.points path {
+  fill: none;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  transition: opacity 0.9s ease 0.4s;
+}
+.tone-bare {
+  stroke: var(--soft);
+  stroke-opacity: 0.5;
+}
+.tone-rug {
+  stroke: light-dark(#b5684b, #dc907a);
+}
+.tone-walnut {
+  stroke: light-dark(#8a5636, #d6a163);
+}
+.tone-screen {
+  stroke: var(--screen);
+}
+.tone-slate {
+  stroke: light-dark(#43545f, #a9bbc4);
+}
+.tone-sofa {
+  stroke: light-dark(#3a7678, #7fbcba);
+}
+.tone-leaf-dark {
+  stroke: light-dark(#47733f, #98c695);
+}
+.pose path {
+  fill: transparent;
+  stroke: var(--soft);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  opacity: 0.55;
+}
+.pose-open {
+  cursor: pointer;
+}
+.pose-open path {
+  stroke-dasharray: 2.5 4;
+  opacity: 1;
+}
+.pose-open:hover path {
+  stroke: var(--link);
+  stroke-dasharray: none;
+}
+.beam path {
+  fill: var(--link);
+  fill-opacity: 0.08;
+  stroke: var(--link);
+  stroke-width: 1.1;
+  stroke-opacity: 0.4;
+  pointer-events: none;
+}
+.drone,
+.drone-shadow {
+  pointer-events: none;
+  transition: transform 0.9s cubic-bezier(0.45, 0.05, 0.3, 1);
+}
+.drone-shadow {
+  fill: var(--shade);
+  opacity: 0.16;
+}
+.drone-arm {
+  stroke: var(--ink);
+  stroke-width: 2.4;
+}
+.drone-rotor {
+  fill: var(--soft);
+  opacity: 0.55;
+}
+.drone-body {
+  fill: light-dark(#17303a, #c9d8d8);
+}
+.drone-lens {
+  fill: light-dark(#fff6da, #17303a);
+}
+
+/* Spatial anchor sketch */
+.skin {
+  fill: #b98360;
+}
+.hair {
+  fill: #2b2a30;
+}
+.limb {
+  fill: none;
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.trousers {
+  stroke: light-dark(#3b3d49, #4a4d5c);
+}
+.person-a {
+  --top: light-dark(#b4603f, #c07053);
+}
+.person-b {
+  --top: light-dark(#6a5f80, #83789b);
+}
+.torso {
+  fill: var(--top);
+}
+.sleeve {
+  stroke: var(--top);
+  stroke-width: 8;
+}
+.headset {
+  fill: #f4f5f2;
+}
+.headset-strap {
+  fill: none;
+  stroke: #f4f5f2;
+  stroke-width: 3;
+}
+.headset-lens {
+  stroke: #2f3d46;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.anchor-pin {
+  fill: var(--link);
+  stroke: var(--link);
+  stroke-width: 1.8;
+  transition:
+    fill 0.5s,
+    stroke 0.5s;
+}
+.anchor-hole {
+  fill: var(--field);
+}
+.anchor.is-proposed .anchor-pin {
+  fill: var(--field);
+  stroke: var(--pen);
+  stroke-dasharray: 3.2 3;
+}
+.anchor.is-proposed .anchor-hole {
+  fill: var(--pen);
+}
+.anchor.is-proposed text {
+  fill: var(--pen);
+}
+.sight {
+  fill: none;
+  stroke: var(--pen);
+  stroke-width: 1.8;
+  stroke-dasharray: 1 6;
+  stroke-linecap: round;
+  transition:
+    stroke 0.5s,
+    opacity 0.5s;
+}
+.sight.is-live {
+  stroke: var(--link);
+}
+.sight.is-hidden {
+  opacity: 0;
+}
+.ledger {
+  overflow-x: clip;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 0.75rem;
+  font-size: 1.125rem;
+}
+.ledger li {
+  position: relative;
+  padding: 0.3rem 0.75rem;
+  border: 1.5px solid var(--link);
+  border-radius: 5px;
+}
+.ledger li + li::before {
+  content: "";
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  width: 1.5rem;
+  border-top: 1.5px solid var(--link);
+}

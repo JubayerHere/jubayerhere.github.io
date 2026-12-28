@@ -1,0 +1,558 @@
+{
+  "intro": "Most of my research is about helping machines understand what they see. Here are a few things I stopped to look at.",
+  "groups": [
+    {
+      "place": "Atlanta, Georgia",
+      "year": 2026,
+      "photos": [
+        {
+          "src": "/postcards/13-stands.jpg",
+          "thumb": "/postcards/thumbs/13-stands.webp",
+          "width": 1440,
+          "height": 1440,
+          "alt": "Jubayer smiles in a red hoodie in the stands at Mercedes-Benz Stadium, with a crowd behind him."
+        },
+        {
+          "src": "/postcards/14-messi.jpg",
+          "thumb": "/postcards/thumbs/14-messi.webp",
+          "width": 1440,
+          "height": 1440,
+          "alt": "Lionel Messi in a dark number 10 kit on the green pitch, seen from the stands."
+        },
+        {
+          "src": "/postcards/50-on-the-pitch.jpg",
+          "thumb": "/postcards/thumbs/50-on-the-pitch.webp",
+          "width": 1440,
+          "height": 1440,
+          "alt": "Players and a referee on the pitch beneath the red and black banners of Atlanta supporters."
+        },
+        {
+          "src": "/postcards/49-stadium-selfie.jpg",
+          "thumb": "/postcards/thumbs/49-stadium-selfie.webp",
+          "width": 1440,
+          "height": 1080,
+          "alt": "A couple take a selfie with the pitch and red stadium seats behind them.",
+          "position": "52% 50%"
+        }
+      ],
+      "note": "I saw Messi play for the first time. He scored a brace."
+    },
+    {
+      "place": "Istanbul, Türkiye",
+      "year": 2026,
+      "photos": [
+        {
+          "src": "/postcards/51-sunset-crossing.webp",
+          "thumb": "/postcards/thumbs/51-sunset-crossing.webp",
+          "width": 1152,
+          "height": 1536,
+          "alt": "A pedestrian pulls a shopping trolley across a sunlit street, casting a long shadow toward the camera.",
+          "position": "50% 53%"
+        },
+        {
+          "src": "/postcards/52-on-the-water.webp",
+          "thumb": "/postcards/thumbs/52-on-the-water.webp",
+          "width": 1152,
+          "height": 1536,
+          "alt": "Jubayer and his wife sit on a boat with a white cat on their laps, with Istanbul’s skyline behind them.",
+          "position": "50% 91%"
+        },
+        {
+          "src": "/postcards/53-market.webp",
+          "thumb": "/postcards/thumbs/53-market.webp",
+          "width": 1152,
+          "height": 1536,
+          "alt": "Shadows of leaves fall across an orange storefront with crates of tomatoes and melons outside.",
+          "position": "50% 48%"
+        },
+        {
+          "src": "/postcards/54-gull-over-galata.webp",
+          "thumb": "/postcards/thumbs/54-gull-over-galata.webp",
+          "width": 1152,
+          "height": 1536,
+          "alt": "A gull flies to the left of Galata Tower as lights come on along the waterfront.",
+          "position": "50% 81%",
+          "tone": "dusk"
+        },
+        {
+          "src": "/postcards/55-evening-walk.webp",
+          "thumb": "/postcards/thumbs/55-evening-walk.webp",
+          "width": 1152,
+          "height": 1536,
+          "alt": "A woman walks past a stone building as sunlight glints off a lamppost.",
+          "position": "50% 99%"
+        },
+        {
+          "src": "/postcards/56-hilltop-domes.webp",
+          "thumb": "/postcards/thumbs/56-hilltop-domes.webp",
+          "width": 1152,
+          "height": 1536,
+          "alt": "A domed mosque with four minarets rises above a hillside of houses and moored ferries.",
+          "position": "50% 90%",
+          "tone": "haze"
+        },
+        {
+          "src": "/postcards/57-green-light.webp",
+          "thumb": "/postcards/thumbs/57-green-light.webp",
+          "width": 1152,
+          "height": 1536,
+          "alt": "Jubayer stands near a crossing in front of a cream building with red brick stripes.",
+          "position": "50% 100%"
+        },
+        {
+          "src": "/postcards/58-lights-on-the-quay.webp",
+          "thumb": "/postcards/thumbs/58-lights-on-the-quay.webp",
+          "width": 1152,
+          "height": 1536,
+          "alt": "Galata Tower stands above a row of dark rooftops and a brightly lit landing.",
+          "position": "50% 92%",
+          "tone": "dusk"
+        },
+        {
+          "src": "/postcards/59-birds-at-sunset.webp",
+          "thumb": "/postcards/thumbs/59-birds-at-sunset.webp",
+          "width": 1152,
+          "height": 1536,
+          "alt": "Birds cross a break in the clouds above a cable-stayed bridge and a ferry at sunset.",
+          "position": "50% 57%",
+          "tone": "sunset"
+        },
+        {
+          "src": "/postcards/60-golden-skyline.webp",
+          "thumb": "/postcards/thumbs/60-golden-skyline.webp",
+          "width": 1152,
+          "height": 1536,
+          "alt": "Sunlight catches the clouds behind a hillside mosque, with white ferries along the shore.",
+          "position": "50% 52%",
+          "tone": "skyline"
+        },
+        {
+          "src": "/postcards/61-last-light.webp",
+          "thumb": "/postcards/thumbs/61-last-light.webp",
+          "width": 1152,
+          "height": 1536,
+          "alt": "Çamlıca Tower rises above sunlit rooftops and a small boat crossing the water.",
+          "position": "50% 90%",
+          "tone": "rose"
+        },
+        {
+          "src": "/postcards/62-bridge-lights.webp",
+          "thumb": "/postcards/thumbs/62-bridge-lights.webp",
+          "width": 1536,
+          "height": 1152,
+          "alt": "A line of restaurant lights stretches along a bridge under dark clouds and an orange horizon.",
+          "position": "52% 50%",
+          "tone": "bridge"
+        },
+        {
+          "src": "/postcards/63-galata-at-dusk.webp",
+          "thumb": "/postcards/thumbs/63-galata-at-dusk.webp",
+          "width": 1152,
+          "height": 1536,
+          "alt": "A gull passes a grey cloud to the right of Galata Tower, above the waterfront at dusk.",
+          "position": "50% 88%",
+          "tone": "dusk"
+        },
+        {
+          "src": "/postcards/64-along-the-railing.webp",
+          "thumb": "/postcards/thumbs/64-along-the-railing.webp",
+          "width": 1152,
+          "height": 1536,
+          "alt": "People walk past the bridge railing with ferries, rooftops and minarets on the far shore.",
+          "position": "50% 88%",
+          "tone": "skyline"
+        },
+        {
+          "src": "/postcards/65-blue-hour.webp",
+          "thumb": "/postcards/thumbs/65-blue-hour.webp",
+          "width": 1152,
+          "height": 1536,
+          "alt": "A floodlit minaret and tiered domes stand against the deep blue evening sky.",
+          "position": "50% 27%",
+          "tone": "night"
+        }
+      ]
+    },
+    {
+      "place": "Maldives",
+      "year": 2025,
+      "photos": [
+        {
+          "src": "/postcards/16-shore.jpg",
+          "thumb": "/postcards/thumbs/16-shore.webp",
+          "width": 1440,
+          "height": 1800,
+          "alt": "Two people stand arm in arm at the water’s edge beneath an overhanging branch.",
+          "position": "50% 90%"
+        },
+        {
+          "src": "/postcards/20-sharks.jpg",
+          "thumb": "/postcards/thumbs/20-sharks.webp",
+          "width": 480,
+          "height": 640,
+          "alt": "Sunlight ripples across several sharks near the surface, surrounded by smaller fish in clear blue water.",
+          "position": "50% 0%"
+        },
+        {
+          "src": "/postcards/17-masks.jpg",
+          "thumb": "/postcards/thumbs/17-masks.webp",
+          "width": 1440,
+          "height": 1796,
+          "alt": "Two smiling snorkelers in orange life jackets have their masks pushed up on their foreheads.",
+          "position": "50% 22%"
+        },
+        {
+          "src": "/postcards/18-turtle.jpg",
+          "thumb": "/postcards/thumbs/18-turtle.webp",
+          "width": 1440,
+          "height": 1800,
+          "alt": "A sea turtle swims in the foreground below two snorkelers in orange life jackets holding hands.",
+          "position": "50% 73%"
+        },
+        {
+          "src": "/postcards/15-on-the-boat.jpg",
+          "thumb": "/postcards/thumbs/15-on-the-boat.webp",
+          "width": 1440,
+          "height": 1800,
+          "alt": "Jubayer sits in a boat looking out at turquoise water and a low strip of land.",
+          "position": "50% 51%"
+        },
+        {
+          "src": "/postcards/19-swimmers-and-sharks.jpg",
+          "thumb": "/postcards/thumbs/19-swimmers-and-sharks.webp",
+          "width": 480,
+          "height": 640,
+          "alt": "Two snorkelers float close to the surface as a group of sharks swims just beneath them.",
+          "position": "50% 29%"
+        },
+        {
+          "src": "/postcards/45-rain-at-sea.jpg",
+          "thumb": "/postcards/thumbs/45-rain-at-sea.webp",
+          "width": 1440,
+          "height": 1796,
+          "alt": "A swimmer raises an arm in turquoise water as a band of rain crosses the horizon.",
+          "position": "50% 74%"
+        },
+        {
+          "src": "/postcards/43-hammock.jpg",
+          "thumb": "/postcards/thumbs/43-hammock.webp",
+          "width": 864,
+          "height": 633,
+          "alt": "A person rests in a hammock under a broad tree on a sandy beach.",
+          "position": "12% 50%"
+        },
+        {
+          "src": "/postcards/46-palm-trees.jpg",
+          "thumb": "/postcards/thumbs/46-palm-trees.webp",
+          "width": 1440,
+          "height": 1796,
+          "alt": "A woman in a white dress stands on the beach beneath palm trees.",
+          "position": "50% 92%"
+        },
+        {
+          "src": "/postcards/44-by-the-sea.jpg",
+          "thumb": "/postcards/thumbs/44-by-the-sea.webp",
+          "width": 1179,
+          "height": 1240,
+          "alt": "A couple dressed in white stand close together on the beach under a cloudy sky.",
+          "position": "50% 58%"
+        },
+        {
+          "src": "/postcards/48-macaw.jpg",
+          "thumb": "/postcards/thumbs/48-macaw.webp",
+          "width": 1440,
+          "height": 1918,
+          "alt": "A blue-and-yellow macaw perches on a branch beside a red sign."
+        },
+        {
+          "src": "/postcards/47-dinner.jpg",
+          "thumb": "/postcards/thumbs/47-dinner.webp",
+          "width": 1440,
+          "height": 1918,
+          "alt": "Two people eat dinner beside a restaurant window at a table set for two.",
+          "position": "50% 93%"
+        },
+        {
+          "src": "/postcards/21-bird.jpg",
+          "thumb": "/postcards/thumbs/21-bird.webp",
+          "width": 1440,
+          "height": 1918,
+          "alt": "A long-legged grey bird stands in pale surf, with bands of turquoise water behind it.",
+          "position": "50% 88%"
+        },
+        {
+          "src": "/postcards/22-watching.jpg",
+          "thumb": "/postcards/thumbs/22-watching.webp",
+          "width": 1440,
+          "height": 1918,
+          "alt": "At night, an orange-and-white cat watches a wading bird from the beach, its ears in the foreground.",
+          "position": "50% 75%"
+        }
+      ]
+    },
+    {
+      "place": "Meghalaya, India",
+      "year": 2024,
+      "photos": [
+        {
+          "src": "/postcards/09-fog.jpg",
+          "thumb": "/postcards/thumbs/09-fog.webp",
+          "width": 1440,
+          "height": 1800,
+          "alt": "A person stands in profile on a road whose lane markings disappear into thick mist.",
+          "position": "50% 94%"
+        },
+        {
+          "src": "/postcards/10-boat.jpg",
+          "thumb": "/postcards/thumbs/10-boat.webp",
+          "width": 1440,
+          "height": 1800,
+          "alt": "Jubayer sits in the bow of a wooden boat on green water, looking toward a cliff beneath a suspension bridge.",
+          "position": "50% 63%"
+        },
+        {
+          "src": "/postcards/11-harness.jpg",
+          "thumb": "/postcards/thumbs/11-harness.webp",
+          "width": 1440,
+          "height": 1800,
+          "alt": "A climber wearing an orange helmet and harness looks back among the trees.",
+          "position": "50% 5%"
+        },
+        {
+          "src": "/postcards/12-bridge.jpg",
+          "thumb": "/postcards/thumbs/12-bridge.webp",
+          "width": 1440,
+          "height": 1800,
+          "alt": "A steel bridge and its reflection stretch across dark water under a heavy bank of clouds.",
+          "position": "50% 76%"
+        },
+        {
+          "src": "/postcards/40-bus-window.jpg",
+          "thumb": "/postcards/thumbs/40-bus-window.webp",
+          "width": 1440,
+          "height": 1800,
+          "alt": "A man in sunglasses leans out of a bus window on a quiet road lined with trees.",
+          "position": "50% 77%"
+        },
+        {
+          "src": "/postcards/38-uphill.jpg",
+          "thumb": "/postcards/thumbs/38-uphill.webp",
+          "width": 1440,
+          "height": 1800,
+          "alt": "Two hikers follow a rocky path uphill through dense greenery.",
+          "position": "50% 64%"
+        },
+        {
+          "src": "/postcards/41-roots.jpg",
+          "thumb": "/postcards/thumbs/41-roots.webp",
+          "width": 1440,
+          "height": 1800,
+          "alt": "A man in sunglasses looks out between tangled roots on a living root bridge.",
+          "position": "50% 78%"
+        },
+        {
+          "src": "/postcards/37-forest-falls.jpg",
+          "thumb": "/postcards/thumbs/37-forest-falls.webp",
+          "width": 1440,
+          "height": 1800,
+          "alt": "A waterfall spills over dark stone ledges into a shaded pool."
+        },
+        {
+          "src": "/postcards/42-by-the-falls.jpg",
+          "thumb": "/postcards/thumbs/42-by-the-falls.webp",
+          "width": 1440,
+          "height": 1800,
+          "alt": "A man with a black shoulder bag stands beside a waterfall and looks up at the cascade.",
+          "position": "50% 65%"
+        },
+        {
+          "src": "/postcards/39-steeple.jpg",
+          "thumb": "/postcards/thumbs/39-steeple.webp",
+          "width": 1440,
+          "height": 1800,
+          "alt": "A church steeple rises into a cloudy sky in a black-and-white photograph."
+        }
+      ]
+    },
+    {
+      "place": "Vietnam",
+      "year": 2023,
+      "photos": [
+        {
+          "src": "/postcards/05-kayak.jpg",
+          "thumb": "/postcards/thumbs/05-kayak.webp",
+          "width": 1440,
+          "height": 1800,
+          "alt": "A smiling paddler in a pink kayak holds a yellow paddle beside the limestone cliffs of Hạ Long Bay.",
+          "position": "50% 74%"
+        },
+        {
+          "src": "/postcards/06-pier.jpg",
+          "thumb": "/postcards/thumbs/06-pier.webp",
+          "width": 1440,
+          "height": 1804,
+          "alt": "A person stands at the end of a wooden pier facing a bay surrounded by steep green cliffs.",
+          "position": "50% 61%"
+        },
+        {
+          "src": "/postcards/07-road.jpg",
+          "thumb": "/postcards/thumbs/07-road.webp",
+          "width": 1440,
+          "height": 1804,
+          "alt": "A narrow road curves past hillside houses into thick mist.",
+          "position": "50% 90%"
+        },
+        {
+          "src": "/postcards/08-ponchos.jpg",
+          "thumb": "/postcards/thumbs/08-ponchos.webp",
+          "width": 1440,
+          "height": 1800,
+          "alt": "Two people in blue and pink rain ponchos pose on a wet road, one bent sideways with an arm raised.",
+          "position": "50% 78%"
+        },
+        {
+          "src": "/postcards/32-garden-steps.jpg",
+          "thumb": "/postcards/thumbs/32-garden-steps.webp",
+          "width": 960,
+          "height": 1200,
+          "alt": "A man in a cap pauses on steps with yellow edges, surrounded by vines and ferns.",
+          "position": "50% 78%"
+        },
+        {
+          "src": "/postcards/33-limestone-bay.jpg",
+          "thumb": "/postcards/thumbs/33-limestone-bay.webp",
+          "width": 1440,
+          "height": 1801,
+          "alt": "A small boat crosses the bay beneath steep green cliffs and a heavy grey sky.",
+          "position": "50% 100%"
+        },
+        {
+          "src": "/postcards/34-river.jpg",
+          "thumb": "/postcards/thumbs/34-river.webp",
+          "width": 1440,
+          "height": 1800,
+          "alt": "Brown water rushes between boulders and past a hillside village in a steep valley.",
+          "position": "50% 66%"
+        },
+        {
+          "src": "/postcards/35-station.jpg",
+          "thumb": "/postcards/thumbs/35-station.webp",
+          "width": 1440,
+          "height": 1800,
+          "alt": "A man adjusts his hat beneath the clock tower at Sa Pa Station, reflected in the wet pavement.",
+          "position": "50% 90%"
+        },
+        {
+          "src": "/postcards/36-noodles.jpg",
+          "thumb": "/postcards/thumbs/36-noodles.webp",
+          "width": 1440,
+          "height": 1800,
+          "alt": "Chopsticks rest in a bowl of noodle soup shared across a crowded table."
+        },
+        {
+          "src": "/postcards/31-evening-boat.jpg",
+          "thumb": "/postcards/thumbs/31-evening-boat.webp",
+          "width": 1440,
+          "height": 1800,
+          "alt": "A man sitting by an open boat window is silhouetted against the sky and water at dusk."
+        }
+      ]
+    },
+    {
+      "place": "Bangladesh",
+      "label": "Home",
+      "photos": [
+        {
+          "src": "/postcards/01-window.webp",
+          "thumb": "/postcards/thumbs/01-window.webp",
+          "width": 1440,
+          "height": 1080,
+          "alt": "A person in a red shirt leans on the sill of a bamboo house, looking out at the trees.",
+          "position": "60% 50%"
+        },
+        {
+          "src": "/postcards/02-hills.webp",
+          "thumb": "/postcards/thumbs/02-hills.webp",
+          "width": 1440,
+          "height": 1440,
+          "alt": "A hiker with a walking stick looks across green hills under low clouds."
+        },
+        {
+          "src": "/postcards/03-crossing.webp",
+          "thumb": "/postcards/thumbs/03-crossing.webp",
+          "width": 1080,
+          "height": 1080,
+          "alt": "Hikers pass a long bamboo pole between them as they wade through a river."
+        },
+        {
+          "src": "/postcards/04-rest.webp",
+          "thumb": "/postcards/thumbs/04-rest.webp",
+          "width": 1440,
+          "height": 1440,
+          "alt": "Hikers rest on a sloping rock above a stream in a forested valley."
+        },
+        {
+          "src": "/postcards/23-hillside-home.webp",
+          "thumb": "/postcards/thumbs/23-hillside-home.webp",
+          "width": 1440,
+          "height": 1800,
+          "alt": "A dirt path leads to a wooden house in a clearing beneath dark clouds.",
+          "position": "50% 79%"
+        },
+        {
+          "src": "/postcards/24-first-look.webp",
+          "thumb": "/postcards/thumbs/24-first-look.webp",
+          "width": 1440,
+          "height": 1800,
+          "alt": "A hiker rests one boot on a stump and looks toward a waterfall across a pool.",
+          "position": "50% 80%"
+        },
+        {
+          "src": "/postcards/25-cascade.webp",
+          "thumb": "/postcards/thumbs/25-cascade.webp",
+          "width": 1440,
+          "height": 1080,
+          "alt": "Water slides down smooth, sloping rock into a pool surrounded by trees."
+        },
+        {
+          "src": "/postcards/26-forest-trail.webp",
+          "thumb": "/postcards/thumbs/26-forest-trail.webp",
+          "width": 1440,
+          "height": 1440,
+          "alt": "A hiker in a blue shirt stands under a low wooden arch on a trail covered in leaves.",
+          "position": "50% 65%"
+        },
+        {
+          "src": "/postcards/27-yellow-boat.webp",
+          "thumb": "/postcards/thumbs/27-yellow-boat.webp",
+          "width": 1440,
+          "height": 1440,
+          "alt": "A boy in a red shirt looks back over the bow of a yellow boat on a narrow river."
+        },
+        {
+          "src": "/postcards/28-ridgeline.webp",
+          "thumb": "/postcards/thumbs/28-ridgeline.webp",
+          "width": 1440,
+          "height": 1440,
+          "alt": "A backpacker looks across layers of forested hills under a purple sky.",
+          "position": "100% 50%"
+        },
+        {
+          "src": "/postcards/29-under-the-tree.webp",
+          "thumb": "/postcards/thumbs/29-under-the-tree.webp",
+          "width": 1440,
+          "height": 1080,
+          "alt": "A group of friends sit side by side on a bench in the shade of a tree.",
+          "position": "50% 80%"
+        },
+        {
+          "src": "/postcards/30-green-eyes.webp",
+          "thumb": "/postcards/thumbs/30-green-eyes.webp",
+          "width": 1440,
+          "height": 1080,
+          "alt": "Close view of a green-eyed tabby cat looking straight at the camera."
+        }
+      ]
+    }
+  ]
+}
