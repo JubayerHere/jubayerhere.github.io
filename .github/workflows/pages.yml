@@ -1,46 +1,58 @@
-name: Publish portfolio
+name: Organize portfolio files
 
 on:
   push:
     branches: [main]
-    paths:
-      - site.zip
-      - postcards.zip
-      - .github/workflows/pages.yml
+    paths: [.github/workflows/pages.yml]
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: false
+  contents: write
 
 jobs:
-  publish:
+  organize:
+    if: github.repository == 'JubayerHere/jubayerhere.github.io' && github.actor == 'Lycanthrope8' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-      - name: Prepare the static site
+      - name: Restore the source layout and verify the public assets
+        shell: python
         run: |
-          mkdir -p dist
-          unzip -q site.zip -d dist
-          unzip -q postcards.zip -d dist
-          test -s dist/index.html
-          test -d dist/_next/static
-          test -d dist/postcards/thumbs
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v4
-        with:
-          path: dist
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          from pathlib import Path
+          from zipfile import ZipFile
+          import hashlib
+          import shutil
+          
+          root = Path('.')
+          staged = sorted(root.glob('project--*'))
+          assert len(staged) == 46
+          assert not Path('src').exists() and not Path('public').exists()
+          for src in staged:
+              name = src.name.removeprefix('project--').replace('--', '/')
+              target = Path(name)
+              assert not target.is_absolute() and '..' not in target.parts
+              assert target.parts[0] == 'src' or len(target.parts) == 1
+              assert not target.exists() or name == 'README.md'
+              target.parent.mkdir(parents=True, exist_ok=True)
+              src.replace(target)
+          assets = {'Jubayer_Hossain_CV.pdf','file.svg','globe.svg','next.svg','vercel.svg','window.svg'}
+          for bundle in ['site.zip', 'postcards.zip']:
+              with ZipFile(bundle) as archive:
+                  for name in archive.namelist():
+                      if name in assets or name.startswith(('photos/', 'publications/', 'research/', 'postcards/')):
+                          assert '..' not in Path(name).parts
+                          archive.extract(name, 'public')
+          files = sorted(p.as_posix() for p in root.rglob('*') if p.is_file() and p.parts[0] not in {'.git','.github','site.zip','postcards.zip'})
+          assert len(files) == 186, len(files)
+          stamp = hashlib.sha256()
+          for name in files:
+              stamp.update(name.encode() + b'\0' + hashlib.sha256(Path(name).read_bytes()).digest())
+          assert stamp.hexdigest() == 'c8fb0ed62f49114caebb4495eb4cfcce20789e639371b4f4b2a52cbff92fa59a', stamp.hexdigest()
+          print('Verified all 186 project files')
+      - name: Commit the verified Next.js project to main
+        run: |
+          git rm -- site.zip postcards.zip
+          git add --all
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Use the editable Next.js project and original public assets"
+          git push origin HEAD:main
